@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products Catalog - Parivar Mart</title>
+  <meta name="description" content="Browse our catalog of fresh fruits, organic vegetables, pure dairy products, tasty snacks and premium beverages. Instant delivery.">
+  <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081840.png">
+  
+  <!-- Icon & Fonts CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- External Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Sticky Header / Navbar -->
+  <header>
+    <div class="container flex-between navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-basket-shopping"></i> Parivar <span>Mart</span>
+      </a>
+
+      <!-- Location Picker Section -->
+      <div class="location-picker" id="navbar-location-picker" aria-label="Select Delivery Location">
+        <div class="location-title">
+          <i class="fa-solid fa-location-dot"></i> Delivery in 15 mins
+        </div>
+        <div class="location-value" id="location-display-desktop">Connaught Place, New Delhi</div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search for mangoes, milk, chips, cookies..." aria-label="Search products">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      </div>
+
+      <!-- Desktop Navigation Actions -->
+      <nav class="nav-actions">
+        <button class="btn-auth" id="btn-auth-desktop" aria-label="Login or Register">
+          <i class="fa-solid fa-user-lock"></i> Login
+        </button>
+        <button class="btn-cart" id="btn-cart-desktop" aria-label="Open Shopping Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-total-display">My Cart</span>
+          <span class="cart-count" id="cart-count-header">0</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Hamburger Menu Button (opens sidebar category filters on catalog page) -->
+      <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Catalog Categories">
+        <i class="fa-solid fa-filter"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Inline Search Bar (Visible on smaller viewports below navbar) -->
+  <div style="background-color: var(--light); border-bottom:1px solid var(--border); padding:10px 20px; display:none;" class="search-container mobile-active">
+    <div style="position:relative; width:100%;">
+      <input type="text" class="search-bar" style="display:block; padding:10px 15px 10px 35px; border-radius:8px;" placeholder="Search essentials..." aria-label="Search products">
+      <i class="fa-solid fa-magnifying-glass search-icon" style="left:12px;"></i>
+    </div>
+  </div>
+
+  <!-- Breadcrumbs & Dashboard Heading -->
+  <main class="container section-padding" style="padding-top:20px;">
+    <div style="font-size:0.85rem; color:var(--dark-light); margin-bottom:10px;">
+      <a href="index.html" style="hover:underline;">Home</a> &nbsp;/&nbsp; <span style="color:var(--dark);">Catalog</span>
+    </div>
+
+    <!-- Catalog Page Layout -->
+    <div class="catalog-layout">
+      
+      <!-- Catalog Sidebar Categories Filters -->
+      <aside class="catalog-sidebar" id="catalog-sidebar">
+        <div class="sidebar-title">Categories</div>
+        <ul class="filter-list">
+          <li class="filter-item active" data-category="All">
+            <i class="fa-solid fa-border-all"></i> All Products
+          </li>
+          <li class="filter-item" data-category="Fruits">
+            <i class="fa-solid fa-apple-whole"></i> Fruits
+          </li>
+          <li class="filter-item" data-category="Vegetables">
+            <i class="fa-solid fa-carrot"></i> Vegetables
+          </li>
+          <li class="filter-item" data-category="Dairy">
+            <i class="fa-solid fa-cheese"></i> Dairy & Milk
+          </li>
+          <li class="filter-item" data-category="Snacks">
+            <i class="fa-solid fa-cookie"></i> Snacks & Munchies
+          </li>
+          <li class="filter-item" data-category="Drinks">
+            <i class="fa-solid fa-wine-bottle"></i> Cold Drinks & Juices
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Products Grid & Sort Tools -->
+      <div class="catalog-main">
+        <div class="catalog-header flex-between">
+          <h2 id="catalog-title" style="font-size:1.25rem; font-weight:800;">All Collections</h2>
+          
+          <!-- Sorting Selection Dropdown -->
+          <div class="flex-center" style="gap:10px;">
+            <label for="sort-select" style="font-size:0.85rem; font-weight:700; color:var(--dark-light);">Sort By:</label>
+            <select class="sort-select" id="sort-select" aria-label="Sort product ordering">
+              <option value="popular">Popularity (High Rated)</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid Dynamic Target -->
+        <div class="product-grid" id="catalog-product-grid">
+          <!-- Rendered Dynamically via products.js -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="index.html" class="logo" style="margin-bottom:20px;">
+            <i class="fa-solid fa-basket-shopping"></i> Parivar <span>Mart</span>
+          </a>
+          <p>Your one-stop instant family market delivering groceries and everyday household essentials in minutes.</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Useful Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Product Catalog</a></li>
+            <li><a href="products.html?category=Fruits">Fruits Collection</a></li>
+            <li><a href="products.html?category=Dairy">Dairy Products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support & Safety</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cancellation Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="footer-links" style="color:var(--dark-light); font-size:0.9rem; display:flex; flex-direction:column; gap:12px;">
+            <li><i class="fa-solid fa-envelope" style="margin-right:8px; color:var(--primary);"></i> support@parivarmart.com</li>
+            <li><i class="fa-solid fa-phone" style="margin-right:8px; color:var(--primary);"></i> +91 1800-419-334</li>
+            <li><i class="fa-solid fa-house" style="margin-right:8px; color:var(--primary);"></i> Sector 62, Noida, UP, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Parivar Mart. All rights reserved. Created for family grocery solutions.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY BOTTOM NAVIGATION BAR -->
+  <nav class="mobile-nav-bar" aria-label="Mobile Navigation">
+    <div class="mobile-nav-item" data-view="home">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </div>
+    <div class="mobile-nav-item active" data-view="categories">
+      <i class="fa-solid fa-grip"></i>
+      <span>Catalog</span>
+    </div>
+    <div class="mobile-nav-item" data-view="profile" id="btn-auth-mobile">
+      <i class="fa-solid fa-user-lock"></i>
+      <span>Login</span>
+    </div>
+    <div class="mobile-nav-item" data-view="cart" id="btn-cart-mobile">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>Cart</span>
+      <span class="mobile-nav-cart-count" id="cart-count-mobile">0</span>
+    </div>
+  </nav>
+
+  <!-- CART SIDEBAR DRAWER OVERLAY -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div class="cart-drawer-header">
+        <h2>My Basket</h2>
+        <button class="btn-close-drawer flex-center" id="close-cart-btn" aria-label="Close cart">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <!-- Cart Items List Container -->
+      <div class="cart-items-wrapper" id="cart-items-wrapper">
+        <!-- Rendered dynamically -->
+      </div>
+      
+      <!-- Bill and Checkout -->
+      <div class="cart-drawer-footer" id="cart-drawer-footer">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH LOGIN MODAL OVERLAY -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button class="modal-close" id="close-login-btn" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <h2 class="modal-title" id="login-title">Welcome Back</h2>
+      <p class="modal-desc">Login to access your orders, saved addresses, and fast checkouts.</p>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="e.g. user@parivar.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-form-submit">Login</button>
+      </form>
+      <div class="modal-footer-link">
+        Don't have an account? <span id="switch-to-signup">Sign Up</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH SIGNUP MODAL OVERLAY -->
+  <div class="modal-overlay" id="signup-modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+      <button class="modal-close" id="close-signup-btn" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <h2 class="modal-title" id="signup-title">Create Account</h2>
+      <p class="modal-desc">Register with Parivar Mart for premium grocery orders and deals.</p>
+      
+      <form id="signup-form">
+        <div class="form-group">
+          <label class="form-label" for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" class="form-input" placeholder="e.g. Ramesh Kumar" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" class="form-input" placeholder="e.g. ramesh@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-password">Password</label>
+          <input type="password" id="signup-password" class="form-input" placeholder="Minimum 6 characters" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-confirm-password">Confirm Password</label>
+          <input type="password" id="signup-confirm-password" class="form-input" placeholder="Confirm your password" required minlength="6">
+        </div>
+        <button type="submit" class="btn-form-submit">Sign Up</button>
+      </form>
+      <div class="modal-footer-link">
+        Already have an account? <span id="switch-to-login">Log In</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATION PICKER MODAL OVERLAY -->
+  <div class="modal-overlay" id="location-modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="location-modal-title">
+      <button class="modal-close" id="close-location-btn" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <h2 class="modal-title" id="location-modal-title">Select Delivery Location</h2>
+      <p class="modal-desc">Pick your locality to view stock availability and exact delivery times.</p>
+      
+      <div class="location-list" id="location-list">
+        <div class="location-item active" data-location="Connaught Place, New Delhi">
+          <i class="fa-solid fa-location-crosshairs"></i>
+          <div>
+            <h4 style="font-weight:700; font-size:0.9rem;">Connaught Place</h4>
+            <span style="color:var(--dark-light); font-size:0.75rem;">New Delhi, Delhi - 110001</span>
+          </div>
+        </div>
+        <div class="location-item" data-location="Indiranagar, Bengaluru">
+          <i class="fa-solid fa-city"></i>
+          <div>
+            <h4 style="font-weight:700; font-size:0.9rem;">Indiranagar</h4>
+            <span style="color:var(--dark-light); font-size:0.75rem;">Bengaluru, Karnataka - 560038</span>
+          </div>
+        </div>
+        <div class="location-item" data-location="Powai, Mumbai">
+          <i class="fa-solid fa-tree-city"></i>
+          <div>
+            <h4 style="font-weight:700; font-size:0.9rem;">Powai</h4>
+            <span style="color:var(--dark-light); font-size:0.75rem;">Mumbai, Maharashtra - 400076</span>
+          </div>
+        </div>
+        <div class="location-item" data-location="Salt Lake, Kolkata">
+          <i class="fa-solid fa-landmark"></i>
+          <div>
+            <h4 style="font-weight:700; font-size:0.9rem;">Salt Lake Sector 3</h4>
+            <span style="color:var(--dark-light); font-size:0.75rem;">Kolkata, West Bengal - 700097</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Declarations -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Mobile screen detection toggling for sub-header search -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleSubSearch = () => {
+        const subSearch = document.querySelector('.search-container.mobile-active');
+        if (window.innerWidth <= 768) {
+          subSearch.style.display = 'block';
+        } else {
+          subSearch.style.display = 'none';
+        }
+      };
+      
+      toggleSubSearch();
+      window.addEventListener('resize', toggleSubSearch);
+    });
+  </script>
+</body>
+</html>

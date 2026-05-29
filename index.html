@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parivar Mart - Premium Instant Grocery Delivery</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Shop fresh fruits, vegetables, dairy, drinks, snacks and daily essentials online at Parivar Mart. Get superfast delivery in minutes.">
+  <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081840.png">
+  
+  <!-- Icon & Fonts CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- External Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Sticky Header / Navbar -->
+  <header>
+    <div class="container flex-between navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-basket-shopping"></i> Parivar <span>Mart</span>
+      </a>
+
+      <!-- Location Picker Section -->
+      <div class="location-picker" id="navbar-location-picker" aria-label="Select Delivery Location">
+        <div class="location-title">
+          <i class="fa-solid fa-location-dot"></i> Delivery in 15 mins
+        </div>
+        <div class="location-value" id="location-display-desktop">Connaught Place, New Delhi</div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search for mangoes, milk, chips, cookies..." aria-label="Search products">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      </div>
+
+      <!-- Desktop Navigation Actions -->
+      <nav class="nav-actions">
+        <button class="btn-auth" id="btn-auth-desktop" aria-label="Login or Register">
+          <i class="fa-solid fa-user-lock"></i> Login
+        </button>
+        <button class="btn-cart" id="btn-cart-desktop" aria-label="Open Shopping Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-total-display">My Cart</span>
+          <span class="cart-count" id="cart-count-header">0</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Catalog Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Hero Slider (Promo Banners) -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-slider" id="hero-carousel">
+        <!-- Slide 1 -->
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&auto=format&fit=crop&q=80');">
+          <div class="slide-content">
+            <span class="slide-tag">Special Discount</span>
+            <h2>Fresh Veggies & Fruits Direct from Farms</h2>
+            <p>Get flat 20% off on all organic green goods today. Freshness guaranteed!</p>
+            <button class="btn-hero" onclick="window.location.href='products.html?category=Fruits'">Order Now</button>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1200&auto=format&fit=crop&q=80');">
+          <div class="slide-content">
+            <span class="slide-tag">Super Deal</span>
+            <h2>Stock Up On Dairy Essentials</h2>
+            <p>Pasteurized butter, rich toned milk and fresh cottage cheese delivered in 15 mins.</p>
+            <button class="btn-hero" onclick="window.location.href='products.html?category=Dairy'">Browse Dairy</button>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1599490659213-e2b9527bb087?w=1200&auto=format&fit=crop&q=80');">
+          <div class="slide-content">
+            <span class="slide-tag">Midnight Snackers</span>
+            <h2>Teatime Crunch & Party Snacks</h2>
+            <p>Up to 15% discount on chips, chocolate chip cookies, nuts and soft drinks.</p>
+            <button class="btn-hero" onclick="window.location.href='products.html?category=Snacks'">Buy Snacks</button>
+          </div>
+        </div>
+
+        <!-- Carousel Indicators -->
+        <div class="slider-controls">
+          <span class="slider-dot active" data-slide="0"></span>
+          <span class="slider-dot" data-slide="1"></span>
+          <span class="slider-dot" data-slide="2"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section-padding bg-white">
+    <div class="container">
+      <div class="section-header">
+        <h2>Shop by Category</h2>
+      </div>
+      <div class="category-grid" id="categories-container">
+        <!-- Rendered Dynamically via products.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Promotional Offer Panels -->
+  <section class="section-padding">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:24px;">
+        <div style="background: linear-gradient(135deg, #11998e, #38ef7d); border-radius:var(--radius-lg); padding:30px; color:var(--light); display:flex; justify-content:space-between; align-items:center; box-shadow:var(--shadow-sm); cursor:pointer;" onclick="window.location.href='products.html?search=Mangoes'">
+          <div>
+            <h3 style="font-size:1.4rem; font-weight:800; margin-bottom:8px;">Summer Mango Fest!</h3>
+            <p style="font-size:0.9rem; opacity:0.9; margin-bottom:15px;">Up to 25% Off on Alphonso Mangoes</p>
+            <span style="background-color:var(--accent); color:var(--dark); font-weight:700; padding:6px 14px; border-radius:4px; font-size:0.8rem;">GET DEAL</span>
+          </div>
+          <i class="fa-solid fa-truck-fast" style="font-size:4.5rem; opacity:0.15;"></i>
+        </div>
+        <div style="background: linear-gradient(135deg, #ff9966, #ff5e62); border-radius:var(--radius-lg); padding:30px; color:var(--light); display:flex; justify-content:space-between; align-items:center; box-shadow:var(--shadow-sm); cursor:pointer;" onclick="window.location.href='products.html?category=Drinks'">
+          <div>
+            <h3 style="font-size:1.4rem; font-weight:800; margin-bottom:8px;">Thirst Quenchers</h3>
+            <p style="font-size:0.9rem; opacity:0.9; margin-bottom:15px;">Coconut water, sodas & fresh juices</p>
+            <span style="background-color:var(--light); color:var(--danger); font-weight:700; padding:6px 14px; border-radius:4px; font-size:0.8rem;">DISCOVER</span>
+          </div>
+          <i class="fa-solid fa-lemon" style="font-size:4.5rem; opacity:0.15;"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="section-padding bg-white" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="section-header flex-between">
+        <h2>Top Rated Picks</h2>
+        <a href="products.html?category=All" style="font-weight:700; color:var(--primary); font-size:0.95rem;">
+          View All <i class="fa-solid fa-circle-arrow-right" style="margin-left:4px;"></i>
+        </a>
+      </div>
+      <div class="product-grid" id="featured-product-grid">
+        <!-- Rendered Dynamically via products.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Badges Section -->
+  <section class="section-padding">
+    <div class="container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:30px; text-align:center;">
+      <div class="flex-center" style="flex-direction:column; gap:10px;">
+        <div class="flex-center" style="width:60px; height:60px; border-radius:50%; background-color:#e5f7ee; color:var(--primary); font-size:1.5rem;">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <h4 style="font-weight:700; font-size:1.05rem;">Superfast Delivery</h4>
+        <p style="color:var(--dark-light); font-size:0.85rem;">Delivered to your doorstep in 15 minutes max.</p>
+      </div>
+      <div class="flex-center" style="flex-direction:column; gap:10px;">
+        <div class="flex-center" style="width:60px; height:60px; border-radius:50%; background-color:#fffdf0; color:var(--accent-hover); font-size:1.5rem;">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h4 style="font-weight:700; font-size:1.05rem;">Freshness Guaranteed</h4>
+        <p style="color:var(--dark-light); font-size:0.85rem;">Handpicked high-quality veggies, fruits & dairy products.</p>
+      </div>
+      <div class="flex-center" style="flex-direction:column; gap:10px;">
+        <div class="flex-center" style="width:60px; height:60px; border-radius:50%; background-color:#f0f1ff; color:#404eed; font-size:1.5rem;">
+          <i class="fa-solid fa-receipt"></i>
+        </div>
+        <h4 style="font-weight:700; font-size:1.05rem;">Best Prices & Offers</h4>
+        <p style="color:var(--dark-light); font-size:0.85rem;">Deals every day with discounts direct from suppliers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <a href="index.html" class="logo" style="margin-bottom:20px;">
+            <i class="fa-solid fa-basket-shopping"></i> Parivar <span>Mart</span>
+          </a>
+          <p>Your one-stop instant family market delivering groceries and everyday household essentials in minutes.</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Useful Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Product Catalog</a></li>
+            <li><a href="products.html?category=Fruits">Fruits Collection</a></li>
+            <li><a href="products.html?category=Dairy">Dairy Products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support & Safety</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cancellation Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="footer-links" style="color:var(--dark-light); font-size:0.9rem; display:flex; flex-direction:column; gap:12px;">
+            <li><i class="fa-solid fa-envelope" style="margin-right:8px; color:var(--primary);"></i> support@parivarmart.com</li>
+            <li><i class="fa-solid fa-phone" style="margin-right:8px; color:var(--primary);"></i> +91 1800-419-334</li>
+            <li><i class="fa-solid fa-house" style="margin-right:8px; color:var(--primary);"></i> Sector 62, Noida, UP, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Parivar Mart. All rights reserved. Created for family grocery solutions.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY BOTTOM NAVIGATION BAR -->
+  <nav class="mobile-nav-bar" aria-label="Mobile Navigation">
+    <div class="mobile-nav-item active" data-view="home">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </div>
+    <div class="mobile-nav-item" data-view="categories">
+      <i class="fa-solid fa-grip"></i>
+      <span>Catalog</span>
+    </div>
+    <div class="mobile-nav-item" data-view="profile" id="btn-auth-mobile">
+      <i class="fa-solid fa-user-lock"></i>
+      <span>Login</span>
+    </div>
+    <div class="mobile-nav-item" data-view="cart" id="btn-cart-mobile">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>Cart</span>
+      <span class="mobile-nav-cart-count" id="cart-count-mobile">0</span>
+    </div>
+  </nav>
+
+  <!-- CART SIDEBAR DRAWER OVERLAY -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div class="cart-drawer-header">
+        <h2>My Basket</h2>
+        <button class="btn-close-drawer flex-center" id="close-cart-btn" aria-label="Close cart">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <!-- Cart Items List Container -->
+      <div class="cart-items-wrapper" id="cart-items-wrapper">
+        <!-- Rendered dynamically -->
+      </div>
+      
+      <!-- Bill and Checkout -->
+      <div class="cart-drawer-footer" id="cart-drawer-footer">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH LOGIN MODAL OVERLAY -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button class="modal-close" id="close-login-btn" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <h2 class="modal-title" id="login-title">Welcome Back</h2>
+      <p class="modal-desc">Login to access your orders, saved addresses, and fast checkouts.</p>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="e.g. user@parivar.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-form-submit">Login</button>
+      </form>
+      <div class="modal-footer-link">
+        Don't have an account? <span id="switch-to-signup">Sign Up</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH SIGNUP MODAL OVERLAY -->
+  <div class="modal-overlay" id="signup-modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+      <button class="modal-close" id="close-signup-btn" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <h2 class="modal-title" id="signup-title">Create Account</h2>
+      <p class="modal-desc">Register with Parivar Mart for premium grocery orders and deals.</p>
+      
+      <form id="signup-form">
+        <div class="form-group">
+          <label class="form-label" for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" class="form-input" placeholder="e.g. Ramesh Kumar" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" class="form-input" placeholder="e.g. ramesh@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-password">Password</label>
+          <input type="password" id="signup-password" class="form-input" placeholder="Minimum 6 characters" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-confirm-password">Confirm Password</label>
+          <input type="password" id="signup-confirm-password" class="form-input" placeholder="Confirm your password" required minlength="6">
+        </div>
+        <button type="submit" class="btn-form-submit">Sign Up</button>
+      </form>
+      <div class="modal-footer-link">
+        Already have an account? <span id="switch-to-login">Log In</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATION PICKER MODAL OVERLAY -->
+  <div class="modal-overlay" id="location-modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="location-modal-title">
+      <button class="modal-close" id="close-location-btn" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <h2 class="modal-title" id="location-modal-title">Select Delivery Location</h2>
+      <p class="modal-desc">Pick your locality to view stock availability and exact delivery times.</p>
+      
+      <div class="location-list" id="location-list">
+        <div class="location-item active" data-location="Connaught Place, New Delhi">
+          <i class="fa-solid fa-location-crosshairs"></i>
+          <div>
+            <h4 style="font-weight:700; font-size:0.9rem;">Connaught Place</h4>
+            <span style="color:var(--dark-light); font-size:0.75rem;">New Delhi, Delhi - 110001</span>
+          </div>
+        </div>
+        <div class="location-item" data-location="Indiranagar, Bengaluru">
+          <i class="fa-solid fa-city"></i>
+          <div>
+            <h4 style="font-weight:700; font-size:0.9rem;">Indiranagar</h4>
+            <span style="color:var(--dark-light); font-size:0.75rem;">Bengaluru, Karnataka - 560038</span>
+          </div>
+        </div>
+        <div class="location-item" data-location="Powai, Mumbai">
+          <i class="fa-solid fa-tree-city"></i>
+          <div>
+            <h4 style="font-weight:700; font-size:0.9rem;">Powai</h4>
+            <span style="color:var(--dark-light); font-size:0.75rem;">Mumbai, Maharashtra - 400076</span>
+          </div>
+        </div>
+        <div class="location-item" data-location="Salt Lake, Kolkata">
+          <i class="fa-solid fa-landmark"></i>
+          <div>
+            <h4 style="font-weight:700; font-size:0.9rem;">Salt Lake Sector 3</h4>
+            <span style="color:var(--dark-light); font-size:0.75rem;">Kolkata, West Bengal - 700097</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Declarations -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Interactive Slide Show Carousel Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.slider-dot');
+      let currentSlide = 0;
+      let slideInterval = null;
+
+      function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+        currentSlide = index;
+      }
+
+      function nextSlide() {
+        let next = (currentSlide + 1) % slides.length;
+        showSlide(next);
+      }
+
+      // Add dots event listeners
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          clearInterval(slideInterval);
+          const index = parseInt(dot.dataset.slide);
+          showSlide(index);
+          startSlider();
+        });
+      });
+
+      function startSlider() {
+        slideInterval = setInterval(nextSlide, 5000); // 5 seconds interval
+      }
+
+      startSlider();
+    });
+  </script>
+</body>
+</html>
